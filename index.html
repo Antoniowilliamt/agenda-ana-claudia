@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Ana Cláudia</title>
+    <!-- Tailwind CSS para estilização rápida e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para uma tipografia elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones delicados -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        romantic: {
+                            50: '#FFF5F5',
+                            100: '#FED7D7',
+                            200: '#FEB2B2',
+                            500: '#E53E3E',
+                            600: '#C53030',
+                            gold: '#D4AF37',
+                            pastelBg: '#FAF6F6',
+                            cardBg: '#FFFFFF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animação suave para o coração pulsar */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+        .heart-pulse {
+            animation: heartbeat 2s infinite;
+        }
+        /* Estilo personalizado para scrollbar suave */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FED7D7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-romantic-pastelBg font-sans text-gray-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header Principal -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-romantic-100 sticky top-0 z-50">
+        <div class="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-heart text-romantic-500 heart-pulse text-xl"></i>
+                <span class="font-serif italic text-lg font-semibold text-gray-900">Ana Cláudia de Souza</span>
+            </div>
+            <span class="text-xs bg-romantic-100 text-romantic-600 px-3 py-1 rounded-full font-medium tracking-wider uppercase">Meu Espaço</span>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 py-6 space-y-6 flex-grow">
+        
+        <!-- Card de Boas-Vindas Dinâmico -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-romantic-50/50 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-24 h-24 bg-romantic-50 rounded-full opacity-50"></div>
+            <h2 id="greeting" class="font-serif text-3xl text-gray-950 mb-2">Olá, Ana Cláudia!</h2>
+            <p class="text-gray-500 text-sm mb-4">Hoje é <span id="current-date" class="font-semibold text-romantic-600"></span></p>
+            
+            <div class="border-t border-dashed border-romantic-100 pt-4">
+                <p class="text-xs text-romantic-500 uppercase tracking-widest font-semibold mb-1">Nota de amor do dia</p>
+                <p id="daily-love-note" class="italic text-gray-700 text-base leading-relaxed">
+                    "Carregando uma mensagem especial para você..."
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção: Agendar Próximo Momento (Google Calendar Direct Integration) -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-romantic-50/50">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-romantic-50 flex items-center justify-center text-romantic-500">
+                    <i class="fa-regular fa-calendar-plus text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl text-gray-900">Nosso Próximo Encontro</h3>
+                    <p class="text-xs text-gray-400">Adicione direto na sua agenda do Google</p>
+                </div>
+            </div>
+
+            <!-- Formulário de Evento -->
+            <form id="calendar-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">O que vamos fazer?</label>
+                    <input type="text" id="event-title" required placeholder="Ex: Jantar romântico no restaurante japonês" 
+                        class="w-full px-4 py-3 rounded-2xl bg-romantic-50 border-0 focus:ring-2 focus:ring-romantic-100 focus:bg-white text-sm outline-none transition-all">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Que dia?</label>
+                        <input type="date" id="event-date" required
+                            class="w-full px-4 py-3 rounded-2xl bg-romantic-50 border-0 focus:ring-2 focus:ring-romantic-100 focus:bg-white text-sm outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Que horas?</label>
+                        <input type="time" id="event-time" required
+                            class="w-full px-4 py-3 rounded-2xl bg-romantic-50 border-0 focus:ring-2 focus:ring-romantic-100 focus:bg-white text-sm outline-none transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Detalhes especiais</label>
+                    <textarea id="event-desc" rows="2" placeholder="Ex: Roupa elegante, mesa reservada perto da janela..." 
+                        class="w-full px-4 py-3 rounded-2xl bg-romantic-50 border-0 focus:ring-2 focus:ring-romantic-100 focus:bg-white text-sm outline-none resize-none transition-all"></textarea>
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-romantic-500 to-red-400 hover:opacity-95 text-white py-3.5 rounded-2xl text-sm font-semibold shadow-md shadow-romantic-200 transition-all flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Agendar no meu Google Calendar</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Seção: Nossas Datas Marcantes -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-romantic-50/50">
+            <h3 class="font-serif text-xl text-gray-900 mb-4 flex items-center space-x-2">
+                <span class="text-romantic-500">✨</span>
+                <span>Nossa Linha do Tempo</span>
+            </h3>
+            
+            <div class="relative pl-6 border-l-2 border-romantic-100 space-y-6">
+                <!-- Evento 1 (Exemplo - Você pode editar direto aqui) -->
+                <div class="relative">
+                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-white bg-romantic-500"></div>
+                    <span class="text-xs text-romantic-500 font-semibold uppercase">O Início de Tudo</span>
+                    <h4 class="font-medium text-gray-900 text-sm">Nosso primeiro sim</h4>
+                    <p class="text-xs text-gray-500 mt-1">O dia em que decidimos caminhar lado a lado para sempre.</p>
+                </div>
+
+                <!-- Evento 2 (Exemplo) -->
+                <div class="relative">
+                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-white bg-romantic-200"></div>
+                    <span class="text-xs text-romantic-500 font-semibold uppercase">Amanhã & Sempre</span>
+                    <h4 class="font-medium text-gray-900 text-sm">Próximos Sonhos</h4>
+                    <p class="text-xs text-gray-500 mt-1">Cada pequeno plano que fazemos juntos vira realidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Playlist ou Toque Especial -->
+        <section class="bg-gradient-to-br from-indigo-900 to-romantic-600 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10">
+                <i class="fa-solid fa-music text-9xl"></i>
+            </div>
+            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Trilha Sonora</span>
+            <h3 class="font-serif text-xl mt-2 mb-1">Nossas Músicas</h3>
+            <p class="text-white/80 text-xs mb-4">Uma seleção de músicas que me fazem lembrar de você a cada segundo.</p>
+            
+            <a href="https://open.spotify.com" target="_blank" 
+                class="inline-flex items-center space-x-2 bg-white text-indigo-900 text-xs font-bold px-4 py-2.5 rounded-full hover:bg-opacity-95 transition-all shadow-md">
+                <i class="fa-brands fa-spotify text-emerald-500 text-sm"></i>
+                <span>Abrir Nossa Playlist</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer & Painel Dev Secreto -->
+    <footer class="bg-white border-t border-romantic-50 py-6 mt-10">
+        <div class="max-w-md mx-auto px-6 text-center space-y-4">
+            <p class="text-xs text-gray-400">Feito com <i class="fa-solid fa-heart text-romantic-500"></i> para a melhor esposa do mundo.</p>
+            
+            <!-- Botão do painel secreto do desenvolvedor -->
+            <button onclick="toggleDevPanel()" class="text-[10px] text-gray-300 hover:text-romantic-500 transition-colors uppercase tracking-wider">
+                <i class="fa-solid fa-code mr-1"></i> Painel do Dev (Como hospedar & evoluir)
+            </button>
+
+            <!-- Painel Dev (Oculto por padrão) -->
+            <div id="dev-panel" class="hidden text-left bg-gray-50 border border-gray-200 rounded-2xl p-4 text-xs text-gray-600 space-y-3 mt-4">
+                <h4 class="font-bold text-gray-900 flex items-center justify-between">
+                    <span>🛠️ Guia do Desenvolvedor</span>
+                    <button onclick="toggleDevPanel()" class="text-gray-400 hover:text-red-500"><i class="fa-solid fa-times"></i></button>
+                </h4>
+                <p>Como você estuda Ciência da Computação, aqui está como transformar isso num presente real no celular dela de graça:</p>
+                <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                    <li><strong>Hospedagem Grátis:</strong> Suba este arquivo único como <code class="bg-gray-200 px-1 rounded">index.html</code> em um repositório no seu GitHub e ative o <strong>GitHub Pages</strong> nas configurações. Pronto! Ela terá um link acessível de qualquer lugar.</li>
+                    <li><strong>No celular dela:</strong> Abra o link no Safari (iOS) ou Chrome (Android) e selecione <em>"Adicionar à Tela de Início"</em>. Ele vai se comportar exatamente como um app!</li>
+                    <li><strong>Próximo Passo (Google Calendar API):</strong> Quando quiser puxar a agenda real dela dinamicamente usando JavaScript, configure uma conta no Google Cloud Console, ative a Calendar API, gere um <em>OAuth Client ID</em> e use a biblioteca oficial <code class="bg-gray-200 px-1 rounded">gapi.js</code> para autenticar e exibir os eventos reais na tela.</li>
+                </ol>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript Dinâmica -->
+    <script>
+        // 1. Configurar Saudação Baseada na Hora
+        const now = new Date();
+        const hour = now.getHours();
+        const greetingElement = document.getElementById('greeting');
+        if (hour < 12) {
+            greetingElement.textContent = "Bom dia, Ana Cláudia! ☀️";
+        } else if (hour < 18) {
+            greetingElement.textContent = "Boa tarde, Ana Cláudia! 💕";
+        } else {
+            greetingElement.textContent = "Boa noite, Ana Cláudia! ✨";
+        }
+
+        // 2. Configurar Data de Hoje Formatada por Extenso em Português
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = now.toLocaleDateString('pt-BR', options);
+
+        // 3. Notas de Amor Dinâmicas para Cada Dia da Semana
+        const loveNotes = [
+            "Domingo: Que o nosso dia seja leve, repleto de paz, abraços demorados e sorrisos bobos. Te amo infinitamente!",
+            "Segunda-feira: Nova semana começando, e o meu maior combustível é saber que tenho você ao meu lado. Boa semana, meu amor!",
+            "Terça-feira: Passando para te lembrar que você é a pessoa mais incrível que eu conheço. Tenho muito orgulho de você!",
+            "Quarta-feira: O seu sorriso ilumina até os dias mais nublados. Obrigado por ser minha companheira de vida.",
+            "Quinta-feira: O fim de semana está chegando, e eu já estou ansioso para criar mais memórias lindas ao seu lado.",
+            "Sexta-feira: Hoje é dia de celebrar nossa cumplicidade! Que tal planejarmos algo especial para hoje à noite?",
+            "Sábado: Meu lugar favorito no mundo inteiro é exatamente do seu lado, de preferência em um abraço bem apertado."
+        ];
+        const dayOfWeek = now.getDay(); // 0 (Domingo) a 6 (Sábado)
+        document.getElementById('daily-love-note').textContent = `"${loveNotes[dayOfWeek]}"`;
+
+        // 4. Integração Inteligente com o Google Calendar via URL Template
+        document.getElementById('calendar-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('event-title').value;
+            const dateVal = document.getElementById('event-date').value; // Formato YYYY-MM-DD
+            const timeVal = document.getElementById('event-time').value; // Formato HH:MM
+            const desc = document.getElementById('event-desc').value;
+
+            // Formatar Data e Hora para o Padrão do Google Calendar (YYYYMMDDTHHMMSSZ)
+            // Para simplicidade e funcionar offline/timezone local, vamos converter para o formato básico ISO
+            const dateClean = dateVal.replace(/-/g, '');
+            const timeClean = timeVal.replace(/:/g, '') + '00';
+            
+            // Definir duração padrão de 2 horas para o evento
+            const startDateTime = `${dateClean}T${timeClean}`;
+            const endHour = parseInt(timeVal.split(':')[0]) + 2;
+            const endHourStr = endHour < 10 ? '0' + endHour : endHour;
+            const endDateTime = `${dateClean}T${endHourStr}${timeVal.split(':')[1]}00`;
+
+            // Construir URL do Google Calendar para criação de eventos rápidos
+            const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startDateTime}/${endDateTime}&details=${encodeURIComponent(desc)}&sf=true&output=xml`;
+            
+            // Abrir em uma nova aba para que ela salve diretamente na conta do Google dela
+            window.open(googleCalendarUrl, '_blank');
+        });
+
+        // 5. Alternar Painel do Dev
+        function toggleDevPanel() {
+            const panel = document.getElementById('dev-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                panel.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
